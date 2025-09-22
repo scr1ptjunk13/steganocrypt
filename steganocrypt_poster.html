@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganocrypt Poster - A4 Print</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: white;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .poster {
+            width: 95vh;
+            height: 95vw;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            transform: rotate(90deg);
+            transform-origin: center center;
+            max-width: none;
+            max-height: none;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2vh 1.5vw;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .header h1 {
+            font-size: 4vw;
+            font-weight: bold;
+            margin-bottom: 0.5vh;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header h2 {
+            font-size: 2vw;
+            margin-bottom: 0.5vh;
+            opacity: 0.95;
+        }
+        
+        .header p {
+            font-size: 1.5vw;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+        
+        .authors {
+            display: flex;
+            justify-content: center;
+            gap: 30mm;
+            font-size: 0.95em;
+        }
+        
+        .content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1vw;
+            padding: 1vw;
+            background: #f8f9fa;
+            height: 100%;
+        }
+        
+        .section {
+            background: white;
+            padding: 1.5vw;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 1.2vw;
+            line-height: 1.4;
+        }
+        
+        .section h3 {
+            color: #2c3e50;
+            font-size: 1.8vw;
+            margin-bottom: 1vh;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5vh;
+        }
+        
+        .section p, .section li {
+            color: #34495e;
+            margin-bottom: 2mm;
+        }
+        
+        .section ul {
+            padding-left: 5mm;
+        }
+        
+        .section li {
+            margin-bottom: 1mm;
+        }
+        
+        .pipeline {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            color: white;
+            padding: 4mm;
+            border-radius: 6px;
+            text-align: center;
+            margin: 3mm 0;
+            font-weight: bold;
+            font-size: 0.75em;
+        }
+        
+        .pipeline-step {
+            display: inline-block;
+            margin: 1mm;
+            padding: 2mm 4mm;
+            background: rgba(255,255,255,0.25);
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3mm;
+            margin-top: 3mm;
+        }
+        
+        .result-card {
+            background: #f8f9fa;
+            padding: 3mm;
+            border-radius: 6px;
+            border: 2px solid #e74c3c;
+            text-align: center;
+        }
+        
+        .result-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .result-label {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .span-two {
+            grid-column: span 2;
+        }
+        
+        .span-all {
+            grid-column: 1 / -1;
+            grid-row: 2;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-left-color: #c0392b;
+        }
+        
+        .highlight h3 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+        
+        .highlight p, .highlight li {
+            color: rgba(255,255,255,0.95);
+        }
+        
+        .innovation {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border-left-color: #229954;
+        }
+        
+        .innovation h3 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+        
+        .innovation p, .innovation li {
+            color: rgba(255,255,255,0.95);
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4mm 8mm;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+        
+        .institution {
+            font-weight: bold;
+        }
+        
+        .columns-2 {
+            columns: 2;
+            column-gap: 4mm;
+        }
+        
+        .dna-mapping {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2mm;
+            margin-top: 2mm;
+            font-size: 0.9em;
+        }
+        
+        .tech-stack {
+            margin-top: 3mm;
+        }
+        
+        .conclusion-quote {
+            margin-top: 3mm;
+            font-style: italic;
+            text-align: center;
+            color: #2c3e50;
+            font-size: 0.9em;
+            padding: 3mm;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 6px;
+        }
+        
+        @media print {
+            body {
+                width: 297mm;
+                height: 210mm;
+            }
+            
+            .poster {
+                page-break-inside: avoid;
+                transform: none;
+                width: 297mm;
+                height: 210mm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <h1>STEGANOCRYPT</h1>
+            <h2>Multi-Layered Cryptographic Steganography System</h2>
+            <p>Combining DNA Encoding, AES Encryption, and LSB Steganography</p>
+            
+            <div class="authors">
+                <div class="author">
+                    <strong>Shreyansh Singh</strong><br>
+                    USN: 1RV22CS190
+                </div>
+                <div class="author">
+                    <strong>Ujjwal Yadav</strong><br>
+                    USN: 1RV23CS418
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section highlight">
+                <h3>Problem Statement</h3>
+                <p>Current steganographic solutions rely on single-layer approaches vulnerable to modern detection tools.</p>
+                <ul>
+                    <li><strong>Detection Risk:</strong> Traditional LSB easily detected</li>
+                    <li><strong>Single Point Failure:</strong> One layer compromise affects entire system</li>
+                    <li><strong>Limited Obfuscation:</strong> Minimal data transformation</li>
+                    <li><strong>Key Management:</strong> Insecure local storage</li>
+                </ul>
+            </div>
+            
+            <div class="section innovation">
+                <h3>Our Innovation</h3>
+                <p><strong>Multi-Layered Defense System:</strong></p>
+                <ul>
+                    <li>🧬 <strong>DNA Encoding:</strong> Binary → Nucleotide mapping</li>
+                    <li>🔐 <strong>AES-256:</strong> Military-grade encryption</li>
+                    <li>🖼️ <strong>LSB Steganography:</strong> Visual concealment</li>
+                    <li>💾 <strong>External Keys:</strong> USB security isolation</li>
+                </ul>
+            </div>
+            
+            <div class="section span-two">
+                <h3>System Architecture & Pipeline</h3>
+                <div class="pipeline">
+                    <div class="pipeline-step">Text</div> →
+                    <div class="pipeline-step">ASCII</div> →
+                    <div class="pipeline-step">Binary</div> →
+                    <div class="pipeline-step">DNA</div> →
+                    <div class="pipeline-step">Factor×7</div> →
+                    <div class="pipeline-step">Gzip</div> →
+                    <div class="pipeline-step">AES-256</div> →
+                    <div class="pipeline-step">LSB</div> →
+                    <div class="pipeline-step">Image</div>
+                </div>
+                
+                <div class="columns-2">
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Six independent security layers</li>
+                        <li>Biological-inspired transformation</li>
+                        <li>External USB key isolation</li>
+                        <li>Minimal visual distortion (&lt;1%)</li>
+                        <li>Perfect data recovery</li>
+                        <li>Cross-platform compatible</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Technical Implementation</h3>
+                <p><strong>DNA Encoding Scheme:</strong></p>
+                <div class="dna-mapping">
+                    <div>00 → A (Adenine)</div>
+                    <div>01 → T (Thymine)</div>
+                    <div>10 → C (Cytosine)</div>
+                    <div>11 → G (Guanine)</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <p><strong>Technology Stack:</strong></p>
+                    <ul>
+                        <li>Python 3.10 implementation</li>
+                        <li>PyCryptodome for AES encryption</li>
+                        <li>PIL/Numpy for image processing</li>
+                        <li>Gzip for data compression</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Results & Performance</h3>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-number">100%</div>
+                        <div class="result-label">Data Recovery</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">&lt;1%</div>
+                        <div class="result-label">Size Increase</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">5000+</div>
+                        <div class="result-label">Max Characters</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">&lt;4s</div>
+                        <div class="result-label">Process Time</div>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 1vh;"><strong>Security Validation:</strong></p>
+                <ul>
+                    <li>✅ No data leakage with incorrect keys</li>
+                    <li>✅ Imperceptible visual changes</li>
+                    <li>✅ Format integrity maintained</li>
+                </ul>
+            </div>
+            
+            <div class="section span-all">
+                <h3>Conclusion & Impact</h3>
+                <p>Steganocrypt demonstrates a novel approach to secure communication by integrating biological-inspired encoding with established cryptographic techniques.</p>
+                
+                <div class="columns-2" style="margin-top: 1vh;">
+                    <div>
+                        <p><strong>Key Achievements:</strong></p>
+                        <ul>
+                            <li><strong>Enhanced Security:</strong> Multiple protection layers</li>
+                            <li><strong>Novel Approach:</strong> First DNA-crypto-stego integration</li>
+                            <li><strong>Practical:</strong> Real-world deployment ready</li>
+                            <li><strong>Proven:</strong> Comprehensive testing validation</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p><strong>Future Applications:</strong></p>
+                        <ul>
+                            <li>Military & Intelligence communications</li>
+                            <li>Corporate data protection</li>
+                            <li>Medical record security</li>
+                            <li>Digital forensics research</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="conclusion-quote">
+                    "A sophisticated defense-in-depth strategy that significantly increases the complexity of unauthorized data extraction"
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="institution">
+                Department of Computer Science & Engineering<br>
+                RV College of Engineering | Advanced Algorithm Course
+            </div>
+            <div>
+                <div><strong>Faculty Advisor:</strong> Dr. Anitha Sandeep</div>
+                <div><strong>Date:</strong> September 2024</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
